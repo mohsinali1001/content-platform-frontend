@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, serif;
+  --color-paper: #fbfbf9;
+  --color-ink: #17212b;
+  --color-muted: #5a6672;
+  --color-rule: #d9ddd8;
+  --color-teal: #0f5257;
+  --color-gold: #7a5200;
+}
+
+body { @apply bg-paper text-ink antialiased; }
+:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-block cursor-pointer rounded-md bg-teal px-4 py-2 text-sm font-medium text-white hover:bg-ink disabled:cursor-default disabled:opacity-50; }
+  .btn-quiet { @apply inline-block cursor-pointer rounded-md border border-rule px-3 py-1.5 text-sm hover:border-ink disabled:opacity-50; }
+  .field { @apply mt-1 w-full rounded-md border border-rule bg-white px-3 py-2 text-base; }
+
+  .markdown { @apply font-serif text-xl leading-relaxed break-words; }
+  .markdown > * + * { @apply mt-5; }
+  .markdown h1 { @apply mt-10 text-4xl font-semibold; }
+  .markdown h2 { @apply mt-10 text-3xl font-semibold; }
+  .markdown h3 { @apply mt-8 text-2xl font-semibold; }
+  .markdown ul { @apply list-disc pl-6; }
+  .markdown ol { @apply list-decimal pl-6; }
+  .markdown a { @apply text-teal underline; }
+  .markdown img { @apply max-w-full rounded; }
+  .markdown blockquote { @apply border-l-4 border-teal pl-4 italic text-muted; }
+  .markdown pre { @apply overflow-x-auto rounded-md bg-ink p-4 text-sm text-paper; }
+  .markdown :not(pre) > code { @apply rounded bg-rule/60 px-1 text-base; }
+  .markdown .table-wrap { @apply overflow-x-auto; }
+  .markdown table { @apply w-full border-collapse text-lg; }
+  .markdown th, .markdown td { @apply border border-rule px-3 py-2 text-left; }
+}
